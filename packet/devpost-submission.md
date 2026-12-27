@@ -1,6 +1,6 @@
 # Dilution Watch — Devpost Submission Packet
 
-Paste-ready submission pack for Aaron. Everything below is on disk and verified locally; nothing has been uploaded, published, or submitted.
+Paste-ready submission pack for Aaron. Everything below is on disk and verified locally. The source repo is pushed to public GitHub (§9); no site is deployed, and nothing has been uploaded to Devpost or submitted.
 
 ## 0. Quick facts
 
@@ -10,7 +10,7 @@ Paste-ready submission pack for Aaron. Everything below is on disk and verified 
 | **Tagline (one line)** | Which small-caps dilute you next? A weekly review queue with 27% fewer false alarms than the best simple rule — and an AI feature we tested, then cut. |
 | **Pitch (~50 words)** | Dilution Watch is a weekly review queue for retail holders of small-cap stocks. It flags company-years most likely to dilute existing holders next year, with 27% fewer false alarms than the best simple rule: 70 versus 96 among 320 flags from 3,204 company-years. We tried AI filing analysis; it hurt, so we cut it. *(54 words)* |
 | **Live demo URL** | **BLOCKED — not deployed.** Local production preview only: `http://127.0.0.1:4173` (run `npm run build && npm run preview`). See §12. |
-| **Repository** | Local path only: `/Users/aaronqin/.config/freebuff-desktop/local-projects/92dec6b4-107d-48c1-9f6a-ba25e367b6ce` — no remote, not published. See §12. |
+| **Repository** | Public on GitHub: <https://github.com/aquatichan/dilution-watch> (branch `main`, pushed 2026-12-27 CST). Local path: `/Users/aaronqin/.config/freebuff-desktop/local-projects/92dec6b4-107d-48c1-9f6a-ba25e367b6ce`. See §9. |
 | **Test count** | 74 automated tests passing (23 integration / 16 results logic / 35 queue logic) + 249 real-browser QA checks passing + production build passing |
 | **Thumbnail** | `packet/thumbnail-1536x1024.png` — 1536×1024 PNG, 3:2 |
 | **Screenshots** | 16 PNGs in `packet/screenshots/` (10 desktop 2880×1800 = 1440×900 @2×; 6 mobile 750×1624 = 375×812 @2×) |
@@ -269,32 +269,34 @@ Do not add sponsor technologies that are not integrated.
 | Queue records ILL-01…ILL-24, scores, drivers, tiers, example checks, CSV rows | **Illustrative** demo data, labeled at every point of use |
 | Ownership-slice percentages | **Illustrative arithmetic**, labeled |
 | Filing-text ablation | **Verified** negative result; the AI feature was cut and is not in the product |
-| Deployed site, public repo, video, Devpost submission | **Not done** (blocked/assigned to Aaron) |
+| Public GitHub repo | **Pushed** — <https://github.com/aquatichan/dilution-watch> |
+| Deployed site, video, Devpost submission | **Not done** (assigned to Aaron) |
 
 ---
 
 ## 8. Live demo — BLOCKED
 
-**Blocked step:** deployment requires a hosting account login or publication approval that is not available in this environment. Nothing was deployed, published, pushed, or uploaded.
+**Blocked step:** deployment requires a hosting account login that is not available in this environment. No site was deployed or uploaded. The source repo is already pushed (§9).
 
 - **Local preview (built and verified):** `http://127.0.0.1:4173` while `npm run preview` runs; `npm run dev` serves `http://127.0.0.1:5173`.
 - **Production build:** `npm run build` → `dist/` (passes). SPA fallback configs are in `public/_redirects`, `netlify.toml`, and `vercel.json`.
 - **Exact steps for Aaron (any one host):**
-  1. **Netlify:** sign in → "Add new site" → import from Git (after pushing) or drag `dist/` into Netlify Drop. Config is pre-set (`npm run build`, publish `dist`, redirect `/* → /index.html 200`).
+  1. **Netlify:** sign in → "Add new site" → import from Git (the repo is already pushed, §9) or drag `dist/` into Netlify Drop. Config is pre-set (`npm run build`, publish `dist`, redirect `/* → /index.html 200`).
   2. **Vercel:** sign in → "Add New Project" → import the repo. Vite preset; `vercel.json` rewrites to `/index.html`.
   3. **Cloudflare Pages:** sign in → "Create a project" → connect repo → build command `npm run build`, output `dist` (`_redirects` ships in `dist/`).
   4. Verify on the live URL: `/`, `/queue?flag=ILL-03`, `/queue?year=2018&tier=high&driver=sbc`, `/test`, `/test?year=2019`, `/cut`, `/method`, refresh on `/method`, and an unknown path (404 page).
   5. Put the live URL in §0 and §8 of this file before submitting.
-- **Local repo publication:** also blocked (no remote, no credentials). See §9.
+- **Source repo:** pushed to GitHub. See §9.
 
 ---
 
-## 9. Repository — local only
+## 9. Repository — pushed to public GitHub
 
+- **URL:** <https://github.com/aquatichan/dilution-watch> (public; branch `main`; `origin` is `git@github.com:aquatichan/dilution-watch.git`).
 - **Path:** `/Users/aaronqin/.config/freebuff-desktop/local-projects/92dec6b4-107d-48c1-9f6a-ba25e367b6ce`
-- **Git:** initialized locally; commits use a local identity; no remote; nothing pushed. No AI co-author trailers.
-- **To publish (Aaron's step):** create an empty repository on GitHub (or similar), then `git remote add origin <url>`, `git push -u origin main`. Do not commit `.env` files or credentials; none exist in this project.
-- **Devpost "Try it out" links:** add the live URL after §8; add the repo URL after pushing. GitHub links are optional but help judges inspect tests and the fact card.
+- **Git:** commits use a local identity; no AI co-author trailers. No `.env` files or credentials exist in the project or the repo.
+- **Visibility:** the repo is public. To make it private: `gh repo edit aquatichan/dilution-watch --visibility private` (or GitHub → Settings → Danger Zone).
+- **Devpost "Try it out" links:** add the live URL after §8 and the repo URL <https://github.com/aquatichan/dilution-watch>. GitHub links are optional but help judges inspect tests and the fact card.
 
 ---
 
@@ -336,7 +338,7 @@ Do not add sponsor technologies that are not integrated.
 - [x] No secrets, API keys, analytics, or network calls in client code.
 - [x] Mobile detail sheet is modal: Tab stays inside the dialog, the background is inert, Escape closes and returns focus to the row; 320 px reflow has no horizontal scroll.
 - [ ] **Open — Aaron/Muse:** confirm year-split additivity with the evaluation owner (§13) before upload.
-- [ ] **Open — Aaron:** deploy, record video (if required), push repo, and submit (none done by the builder).
+- [ ] **Open — Aaron:** deploy the site, record the video (if required), and submit to Devpost. (Repo is pushed: <https://github.com/aquatichan/dilution-watch>.)
 
 ---
 
@@ -347,9 +349,9 @@ Do not add sponsor technologies that are not integrated.
 3. Look at `packet/thumbnail-1536x1024.png`, the 16 screenshots, and both GIFs at full size. Confirm the wording and numbers are what you want your name on.
 4. Deploy using §8; verify deep links and refresh on the live URL; record the URL.
 5. Record the video if the event requires one, using `packet/video-script.md`; upload it.
-6. Push the repo if you want it public (§9); add the URL.
+6. The repo is public at <https://github.com/aquatichan/dilution-watch> (§9); add that URL on Devpost.
 7. On Devpost: create the project, paste title, tagline, pitch, and long description from §1–§2; set Built With from §3/§6; upload thumbnail, screenshots in the §4 order, and the two GIFs; paste captions; add live URL, repo URL, and video URL; answer custom questions honestly (including any AI-use question — see §2 "AI-use disclosure"); preview the page once before submitting.
-8. Submit before **December 27, 2026, 1:45 am America/Chicago**. The builder did not submit, publish, create accounts, send messages, or spend money.
+8. Submit before **December 27, 2026, 1:45 am America/Chicago**. The builder did not deploy the site, submit to Devpost, create accounts, send messages, or spend money; the repo was pushed at Aaron's request.
 
 ---
 

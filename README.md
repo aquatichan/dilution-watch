@@ -8,7 +8,7 @@ Dilution Watch is a weekly review queue for retail holders of small-cap stocks. 
 
 We also tested adding AI reading of filings. Text-only produced 92 false alarms and numbers + filing text produced 79, both worse than numbers-only's 70 (adding text hurt by 12.9% on the false-alarm comparison used in the test). The pre-named numbers-text model missed its pre-registered 20% bar (76.8 or fewer). So that feature was cut, and the product shows the cut.
 
-This repository contains the complete app, tests, capture/QA scripts, and the judge packet in [`packet/`](packet/).
+This repository (public: <https://github.com/aquatichan/dilution-watch>) contains the complete app, tests, capture/QA scripts, and the judge packet in [`packet/`](packet/).
 
 ---
 
@@ -130,7 +130,7 @@ Editorial ledger on warm paper: ink `#1c1a16`, paper `#f2ebdc`, alarm vermilion 
 
 ## Deployment (not done — Aaron's step)
 
-**Status: blocked in this environment.** No hosting credentials or publication approval exist here, so nothing was deployed or published; the only running instance is a local preview at `http://127.0.0.1:4173`. The repo is local only (local git history, no remote) and nothing was pushed.
+**Site status: not deployed.** No hosting credentials exist here, so no site was deployed; the only running instance is a local preview at `http://127.0.0.1:4173`. The source is pushed to the public GitHub repo <https://github.com/aquatichan/dilution-watch> (branch `main`).
 
 The production build is a static SPA in `dist/`. SPA fallback files are already included so deep links like `/queue?flag=ILL-03` and `/method` work on refresh:
 

@@ -4,6 +4,8 @@ Logged: 2026-12-26 → 2026-12-27 (America/Chicago) · Build tested: production 
 
 Final verification round: tests 74/74, build passing, browser QA **249/249** (`qa/qa-report.json`, run 2026-12-27T04:56:45Z = 22:56 CST), assets re-captured at 22:57 CST, thumbnail check passing. An independent adversarial audit was run once after the first complete packet; all six must-fix defects it raised were fixed and re-verified (see "Issues found and fixed across the whole QA effort").
 
+Post-QA change (00:28 CST, Dec 27): at Aaron's request the repo was pushed to public GitHub at https://github.com/aquatichan/dilution-watch. No app code or assets changed; README and the packet were updated only for repo/deploy status.
+
 Reproduce everything:
 
 ```bash
@@ -285,7 +287,7 @@ Written as a skeptical judge reading the entry cold; each objection is answered 
 ## Open issues and limitations at handoff
 
 1. **Year-split additivity (blocked on source).** 2018 + 2019 do not sum to combined totals (42 + 36 = 78 ≠ 70; 59 + 38 = 97 ≠ 96). Shown as reported, never summed; needs confirmation from the evaluation owner before upload (packet §13).
-2. **Deploy, repo publication, video, Devpost submission are not done.** No credentials/approval in this environment; steps are written out and static deploy config is in place. Live URL, repo URL, and video URL are placeholders in the packet for Aaron.
+2. **Site deploy, video, Devpost submission are not done.** No hosting credentials in this environment; steps are written out and static deploy config is in place. The source repo is pushed to public GitHub: <https://github.com/aquatichan/dilution-watch>. Live URL and video URL are placeholders in the packet for Aaron.
 3. **No raw evaluation artifacts in the workspace.** Numbers come from the locked fact card and cannot be recomputed here; the best simple rule's formula is not specified and is not invented.
 4. **Cold five-second pass was a builder self-check**, not a test with an unaffiliated reader.
 5. **Accessibility gaps:** no axe/WAVE scan, no VoiceOver/NVDA session, focus-ring appearance not screenshot-captured. Automated + manual checks listed in Pass 5 passed.
