@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dilution Watch — thumbnail source (1536 × 1024)</title>
+    <style>
+      @font-face {
+        font-family: "Fraunces";
+        src: url("/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2")
+          format("woff2-variations");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Public Sans";
+        src: url("/node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2")
+          format("woff2-variations");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Plex Mono";
+        src: url("/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2")
+          format("woff2");
+        font-weight: 500;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Plex Mono";
+        src: url("/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2")
+          format("woff2");
+        font-weight: 600;
+        font-display: block;
+      }
+
+      :root {
+        --paper: #f2ebdc;
+        --paper-deep: #e8dec9;
+        --card: #faf6ec;
+        --ink: #1c1a16;
+        --keep: #1e5a46;
+        --base: #7b6f5c;
+        --alarm: #c13b20;
+        --base-tint: #e3d9c6;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1536px;
+        height: 1024px;
+        overflow: hidden;
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      body {
+        font-family: "Public Sans", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .poster {
+        width: 1536px;
+        height: 1024px;
+        padding: 62px 80px 56px 80px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-family: "Fraunces", serif;
+        font-weight: 660;
+        font-size: 46px;
+        letter-spacing: -0.015em;
+        line-height: 1;
+      }
+
+      .brand svg {
+        width: 42px;
+        height: 42px;
+        flex: none;
+      }
+
+      .rule-top {
+        margin-top: 22px;
+        border-top: 4px solid var(--ink);
+      }
+
+      .headline {
+        margin-top: 34px;
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        font-size: 124px;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+      }
+
+      .headline span {
+        display: block;
+        white-space: nowrap;
+      }
+
+      .mid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 690px;
+        gap: 56px;
+        align-items: center;
+        flex: 1;
+        padding-bottom: 6px;
+      }
+
+      .stat-number {
+        display: flex;
+        align-items: baseline;
+        gap: 24px;
+        font-family: "Fraunces", serif;
+        font-weight: 650;
+        font-size: 186px;
+        line-height: 0.86;
+        letter-spacing: -0.035em;
+        white-space: nowrap;
+      }
+
+      .stat-number .ours {
+        color: var(--keep);
+      }
+
+      .stat-number .vs {
+        font-family: "Plex Mono", monospace;
+        font-weight: 500;
+        font-size: 40px;
+        letter-spacing: 0;
+        color: var(--ink);
+        padding-bottom: 24px;
+      }
+
+      .stat-number .base {
+        color: var(--base);
+      }
+
+      .stat-sub {
+        margin-top: 22px;
+        font-weight: 700;
+        font-size: 43px;
+        line-height: 1.15;
+        letter-spacing: -0.012em;
+        white-space: nowrap;
+      }
+
+      .stat-sub .fewer {
+        color: var(--keep);
+      }
+
+      .stat-bars {
+        margin-top: 30px;
+        width: 560px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .bar-track {
+        height: 24px;
+        background: var(--paper-deep);
+        border: 3px solid var(--ink);
+      }
+
+      .bar-fill {
+        height: 100%;
+      }
+
+      .bar-fill.ours {
+        background: var(--keep);
+      }
+
+      .bar-fill.base {
+        background: var(--base);
+      }
+
+      .slice-card {
+        background: var(--card);
+        border: 4px solid var(--ink);
+        box-shadow: 14px 14px 0 var(--ink);
+        padding: 44px 40px 46px;
+      }
+
+      .slice-before {
+        height: 78px;
+        border: 3px solid var(--ink);
+        background: var(--base-tint);
+        display: flex;
+        overflow: hidden;
+      }
+
+      .slice-before .slice-you {
+        width: 10%;
+        background: var(--alarm);
+      }
+
+      .slice-arrow {
+        display: flex;
+        justify-content: center;
+        padding: 15px 0;
+      }
+
+      .slice-arrow svg {
+        width: 40px;
+        height: 34px;
+      }
+
+      .slice-after {
+        height: 78px;
+        border: 3px solid var(--ink);
+        background: var(--base-tint);
+        display: flex;
+        overflow: hidden;
+      }
+
+      .slice-you2 {
+        width: 5%;
+        background: var(--alarm);
+        border-right: 3px solid var(--ink);
+      }
+
+      .slice-others2 {
+        flex: 1;
+      }
+
+      .slice-new {
+        width: 50%;
+        background-color: var(--card);
+        background-image: repeating-linear-gradient(
+          -45deg,
+          var(--ink) 0 5px,
+          transparent 5px 14px
+        );
+        border-left: 3px solid var(--ink);
+      }
+
+      .foot {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 4px solid var(--ink);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: "Plex Mono", monospace;
+        font-weight: 600;
+        font-size: 36px;
+        letter-spacing: 0.01em;
+      }
+
+      .foot .mark {
+        display: flex;
+        gap: 8px;
+      }
+
+      .foot .mark i {
+        display: block;
+        width: 14px;
+        height: 34px;
+      }
+
+      .foot .mark i:nth-child(1) {
+        background: var(--keep);
+      }
+
+      .foot .mark i:nth-child(2) {
+        background: var(--alarm);
+      }
+
+      .foot .mark i:nth-child(3) {
+        background: var(--base);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="poster">
+      <div class="brand">
+        <svg viewBox="0 0 22 22" aria-hidden="true">
+          <rect x="1" y="1" width="20" height="20" fill="none" stroke="#1c1a16" stroke-width="2" />
+          <rect x="3.5" y="3.5" width="4" height="15" fill="#c13b20" />
+        </svg>
+        <span>Dilution Watch</span>
+      </div>
+      <div class="rule-top"></div>
+
+      <h1 class="headline">
+        <span>Which small-caps</span>
+        <span>dilute you next?</span>
+      </h1>
+
+      <div class="mid">
+        <section class="stat" aria-label="False alarms, ours versus the best simple rule">
+          <div class="stat-number">
+            <span class="ours">70</span><span class="vs">vs</span><span class="base">96</span>
+          </div>
+          <p class="stat-sub">false alarms — <span class="fewer">27% fewer</span></p>
+          <div class="stat-bars" aria-hidden="true">
+            <div class="bar-track"><div class="bar-fill ours" style="width: 70%"></div></div>
+            <div class="bar-track"><div class="bar-fill base" style="width: 96%"></div></div>
+          </div>
+        </section>
+
+        <section class="slice-card" aria-hidden="true">
+          <div class="slice-before"><div class="slice-you"></div></div>
+          <div class="slice-arrow">
+            <svg viewBox="0 0 40 34">
+              <path
+                d="M20 2v26M8 18l12 13 12-13"
+                fill="none"
+                stroke="#1c1a16"
+                stroke-width="5"
+                stroke-linecap="square"
+              />
+            </svg>
+          </div>
+          <div class="slice-after">
+            <div class="slice-you2"></div>
+            <div class="slice-others2"></div>
+            <div class="slice-new"></div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="foot">
+        <span>3,204 company-years, FY2018–19</span>
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      </footer>
+    </main>
+  </body>
+</html>

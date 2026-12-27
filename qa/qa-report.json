@@ -1,0 +1,903 @@
+{
+  "ranAt": "2026-12-27T04:35:25.211Z",
+  "baseUrl": "http://127.0.0.1:4173",
+  "total": 179,
+  "failed": 0,
+  "results": [
+    {
+      "name": "[desktop 1440] / renders expected H1",
+      "pass": true,
+      "detail": "Which small-caps dilute you next?"
+    },
+    {
+      "name": "[desktop 1440] / no horizontal overflow",
+      "pass": true,
+      "detail": "doc 1440px vs viewport 1440px"
+    },
+    {
+      "name": "[desktop 1440] / no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[desktop 1440] / no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[desktop 1440] / fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] / no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /queue renders expected H1",
+      "pass": true,
+      "detail": "Review queue"
+    },
+    {
+      "name": "[desktop 1440] /queue no horizontal overflow",
+      "pass": true,
+      "detail": "doc 1440px vs viewport 1440px"
+    },
+    {
+      "name": "[desktop 1440] /queue no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[desktop 1440] /queue no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[desktop 1440] /queue fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /queue no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /queue?flag=ILL-03 renders expected H1",
+      "pass": true,
+      "detail": "Review queue"
+    },
+    {
+      "name": "[desktop 1440] /queue?flag=ILL-03 no horizontal overflow",
+      "pass": true,
+      "detail": "doc 1440px vs viewport 1440px"
+    },
+    {
+      "name": "[desktop 1440] /queue?flag=ILL-03 no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[desktop 1440] /queue?flag=ILL-03 no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[desktop 1440] /queue?flag=ILL-03 fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /queue?flag=ILL-03 no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /queue?year=2018&tier=high renders expected H1",
+      "pass": true,
+      "detail": "Review queue"
+    },
+    {
+      "name": "[desktop 1440] /queue?year=2018&tier=high no horizontal overflow",
+      "pass": true,
+      "detail": "doc 1440px vs viewport 1440px"
+    },
+    {
+      "name": "[desktop 1440] /queue?year=2018&tier=high no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[desktop 1440] /queue?year=2018&tier=high no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[desktop 1440] /queue?year=2018&tier=high fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /queue?year=2018&tier=high no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /queue?year=2018&tier=high&driver=sbc renders expected H1",
+      "pass": true,
+      "detail": "Review queue"
+    },
+    {
+      "name": "[desktop 1440] /queue?year=2018&tier=high&driver=sbc no horizontal overflow",
+      "pass": true,
+      "detail": "doc 1440px vs viewport 1440px"
+    },
+    {
+      "name": "[desktop 1440] /queue?year=2018&tier=high&driver=sbc no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[desktop 1440] /queue?year=2018&tier=high&driver=sbc no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[desktop 1440] /queue?year=2018&tier=high&driver=sbc fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /queue?year=2018&tier=high&driver=sbc no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /test renders expected H1",
+      "pass": true,
+      "detail": "The test"
+    },
+    {
+      "name": "[desktop 1440] /test no horizontal overflow",
+      "pass": true,
+      "detail": "doc 1440px vs viewport 1440px"
+    },
+    {
+      "name": "[desktop 1440] /test no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[desktop 1440] /test no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[desktop 1440] /test fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /test no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /test?year=2018 renders expected H1",
+      "pass": true,
+      "detail": "The test"
+    },
+    {
+      "name": "[desktop 1440] /test?year=2018 no horizontal overflow",
+      "pass": true,
+      "detail": "doc 1440px vs viewport 1440px"
+    },
+    {
+      "name": "[desktop 1440] /test?year=2018 no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[desktop 1440] /test?year=2018 no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[desktop 1440] /test?year=2018 fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /test?year=2018 no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /test?year=2019 renders expected H1",
+      "pass": true,
+      "detail": "The test"
+    },
+    {
+      "name": "[desktop 1440] /test?year=2019 no horizontal overflow",
+      "pass": true,
+      "detail": "doc 1440px vs viewport 1440px"
+    },
+    {
+      "name": "[desktop 1440] /test?year=2019 no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[desktop 1440] /test?year=2019 no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[desktop 1440] /test?year=2019 fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /test?year=2019 no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /cut renders expected H1",
+      "pass": true,
+      "detail": "We tested reading filings. It made the flags worse. So we cut it."
+    },
+    {
+      "name": "[desktop 1440] /cut no horizontal overflow",
+      "pass": true,
+      "detail": "doc 1440px vs viewport 1440px"
+    },
+    {
+      "name": "[desktop 1440] /cut no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[desktop 1440] /cut no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[desktop 1440] /cut fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /cut no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /method renders expected H1",
+      "pass": true,
+      "detail": "Method & limits"
+    },
+    {
+      "name": "[desktop 1440] /method no horizontal overflow",
+      "pass": true,
+      "detail": "doc 1440px vs viewport 1440px"
+    },
+    {
+      "name": "[desktop 1440] /method no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[desktop 1440] /method no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[desktop 1440] /method fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /method no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /missing-page renders expected H1",
+      "pass": true,
+      "detail": "This page is not in the ledger."
+    },
+    {
+      "name": "[desktop 1440] /missing-page no horizontal overflow",
+      "pass": true,
+      "detail": "doc 1440px vs viewport 1440px"
+    },
+    {
+      "name": "[desktop 1440] /missing-page no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[desktop 1440] /missing-page no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[desktop 1440] /missing-page fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop 1440] /missing-page no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] / renders expected H1",
+      "pass": true,
+      "detail": "Which small-caps dilute you next?"
+    },
+    {
+      "name": "[mobile 375] / no horizontal overflow",
+      "pass": true,
+      "detail": "doc 375px vs viewport 375px"
+    },
+    {
+      "name": "[mobile 375] / no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[mobile 375] / no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[mobile 375] / fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] / no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /queue renders expected H1",
+      "pass": true,
+      "detail": "Review queue"
+    },
+    {
+      "name": "[mobile 375] /queue no horizontal overflow",
+      "pass": true,
+      "detail": "doc 375px vs viewport 375px"
+    },
+    {
+      "name": "[mobile 375] /queue no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[mobile 375] /queue no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[mobile 375] /queue fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /queue no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /queue?flag=ILL-03 renders expected H1",
+      "pass": true,
+      "detail": "Review queue"
+    },
+    {
+      "name": "[mobile 375] /queue?flag=ILL-03 no horizontal overflow",
+      "pass": true,
+      "detail": "doc 375px vs viewport 375px"
+    },
+    {
+      "name": "[mobile 375] /queue?flag=ILL-03 no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[mobile 375] /queue?flag=ILL-03 no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[mobile 375] /queue?flag=ILL-03 fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /queue?flag=ILL-03 no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /queue?year=2018&tier=high renders expected H1",
+      "pass": true,
+      "detail": "Review queue"
+    },
+    {
+      "name": "[mobile 375] /queue?year=2018&tier=high no horizontal overflow",
+      "pass": true,
+      "detail": "doc 375px vs viewport 375px"
+    },
+    {
+      "name": "[mobile 375] /queue?year=2018&tier=high no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[mobile 375] /queue?year=2018&tier=high no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[mobile 375] /queue?year=2018&tier=high fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /queue?year=2018&tier=high no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /queue?year=2018&tier=high&driver=sbc renders expected H1",
+      "pass": true,
+      "detail": "Review queue"
+    },
+    {
+      "name": "[mobile 375] /queue?year=2018&tier=high&driver=sbc no horizontal overflow",
+      "pass": true,
+      "detail": "doc 375px vs viewport 375px"
+    },
+    {
+      "name": "[mobile 375] /queue?year=2018&tier=high&driver=sbc no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[mobile 375] /queue?year=2018&tier=high&driver=sbc no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[mobile 375] /queue?year=2018&tier=high&driver=sbc fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /queue?year=2018&tier=high&driver=sbc no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /test renders expected H1",
+      "pass": true,
+      "detail": "The test"
+    },
+    {
+      "name": "[mobile 375] /test no horizontal overflow",
+      "pass": true,
+      "detail": "doc 375px vs viewport 375px"
+    },
+    {
+      "name": "[mobile 375] /test no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[mobile 375] /test no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[mobile 375] /test fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /test no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /test?year=2018 renders expected H1",
+      "pass": true,
+      "detail": "The test"
+    },
+    {
+      "name": "[mobile 375] /test?year=2018 no horizontal overflow",
+      "pass": true,
+      "detail": "doc 375px vs viewport 375px"
+    },
+    {
+      "name": "[mobile 375] /test?year=2018 no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[mobile 375] /test?year=2018 no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[mobile 375] /test?year=2018 fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /test?year=2018 no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /test?year=2019 renders expected H1",
+      "pass": true,
+      "detail": "The test"
+    },
+    {
+      "name": "[mobile 375] /test?year=2019 no horizontal overflow",
+      "pass": true,
+      "detail": "doc 375px vs viewport 375px"
+    },
+    {
+      "name": "[mobile 375] /test?year=2019 no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[mobile 375] /test?year=2019 no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[mobile 375] /test?year=2019 fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /test?year=2019 no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /cut renders expected H1",
+      "pass": true,
+      "detail": "We tested reading filings. It made the flags worse. So we cut it."
+    },
+    {
+      "name": "[mobile 375] /cut no horizontal overflow",
+      "pass": true,
+      "detail": "doc 375px vs viewport 375px"
+    },
+    {
+      "name": "[mobile 375] /cut no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[mobile 375] /cut no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[mobile 375] /cut fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /cut no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /method renders expected H1",
+      "pass": true,
+      "detail": "Method & limits"
+    },
+    {
+      "name": "[mobile 375] /method no horizontal overflow",
+      "pass": true,
+      "detail": "doc 375px vs viewport 375px"
+    },
+    {
+      "name": "[mobile 375] /method no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[mobile 375] /method no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[mobile 375] /method fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /method no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /missing-page renders expected H1",
+      "pass": true,
+      "detail": "This page is not in the ledger."
+    },
+    {
+      "name": "[mobile 375] /missing-page no horizontal overflow",
+      "pass": true,
+      "detail": "doc 375px vs viewport 375px"
+    },
+    {
+      "name": "[mobile 375] /missing-page no off-screen main elements",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "name": "[mobile 375] /missing-page no clipped text",
+      "pass": true,
+      "detail": "0 clipped"
+    },
+    {
+      "name": "[mobile 375] /missing-page fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile 375] /missing-page no console/page/network errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[tablet 820] / no overflow, no off-screen elements, no console errors",
+      "pass": true,
+      "detail": "overflow false, offenders 0, clipped 0, issues 0"
+    },
+    {
+      "name": "[tablet 820] /queue no overflow, no off-screen elements, no console errors",
+      "pass": true,
+      "detail": "overflow false, offenders 0, clipped 0, issues 0"
+    },
+    {
+      "name": "[tablet 820] /test no overflow, no off-screen elements, no console errors",
+      "pass": true,
+      "detail": "overflow false, offenders 0, clipped 0, issues 0"
+    },
+    {
+      "name": "[tablet 820] /cut no overflow, no off-screen elements, no console errors",
+      "pass": true,
+      "detail": "overflow false, offenders 0, clipped 0, issues 0"
+    },
+    {
+      "name": "Keyboard: first Tab reaches the skip link",
+      "pass": true,
+      "detail": "Skip to main content"
+    },
+    {
+      "name": "Home slider responds to keyboard (500 → 550 → 6.5%)",
+      "pass": true,
+      "detail": "10.0%→6.5%"
+    },
+    {
+      "name": "Home primary CTA opens the queue with flag ILL-01",
+      "pass": true,
+      "detail": "http://127.0.0.1:4173/queue?flag=ILL-01"
+    },
+    {
+      "name": "Opening a flag moves focus to the detail region",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Home flow produced no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Keyboard: Enter on a row opens its detail panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "URL deep-links the open flag",
+      "pass": true,
+      "detail": "http://127.0.0.1:4173/queue?flag=ILL-04"
+    },
+    {
+      "name": "Keyboard: Escape closes the panel and returns focus to the row",
+      "pass": true,
+      "detail": "Rank 4. Illustrative flag ILL-04. High priority. T"
+    },
+    {
+      "name": "Keyboard: opening the panel does not scroll-jump the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Queue progress counts update (1 reviewed, 1 deprioritized, 22 open)",
+      "pass": true,
+      "detail": "1 reviewed · 1 deprioritized · 22 still to check"
+    },
+    {
+      "name": "Review marks persist across reload in the same session",
+      "pass": true,
+      "detail": "1 reviewed · 1 deprioritized · 22 still to check"
+    },
+    {
+      "name": "Review marks are stored in sessionStorage",
+      "pass": true,
+      "detail": "{\"ILL-01\":\"reviewed\",\"ILL-02\":\"deprioritized\"}"
+    },
+    {
+      "name": "CSV export filename is dated and labeled illustrative",
+      "pass": true,
+      "detail": "dilution-watch-illustrative-review-list-20261226.csv"
+    },
+    {
+      "name": "CSV export has header + 24 rows",
+      "pass": true,
+      "detail": "25 lines"
+    },
+    {
+      "name": "CSV rows carry illustrative label + verified source note",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV reflects review status",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Filter year=2018 + tier=high shows 4 of 24",
+      "pass": true,
+      "detail": "Showing 4 of 24 illustrative flags · 2 filters active"
+    },
+    {
+      "name": "Filtered CSV export contains only the 4 shown rows",
+      "pass": true,
+      "detail": "4 rows"
+    },
+    {
+      "name": "No-match filter combination shows the designed empty state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Export is disabled when nothing is shown",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Clear all filters restores 24 rows and preserves review marks",
+      "pass": true,
+      "detail": "Showing 24 of 24 illustrative flags"
+    },
+    {
+      "name": "Review marks survive filter clearing",
+      "pass": true,
+      "detail": "1 reviewed · 1 deprioritized · 22 still to check"
+    },
+    {
+      "name": "Reset review marks clears the session marks",
+      "pass": true,
+      "detail": "0 reviewed · 0 deprioritized · 24 still to check"
+    },
+    {
+      "name": "Queue flow produced no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Combined bars are proportional to 70/79/92/96 on a 0–100 axis",
+      "pass": true,
+      "detail": "[70,79,92,96]"
+    },
+    {
+      "name": "Pre-registered target line sits at 76.8% of the axis",
+      "pass": true,
+      "detail": "76.7%"
+    },
+    {
+      "name": "Combined table has 4 method rows",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "2018 toggle updates headline, bars, table, and target marker together",
+      "pass": true,
+      "detail": "bars 2, rows 2, target 0"
+    },
+    {
+      "name": "2019 toggle shows near-tie headline, callout, and notes",
+      "pass": true,
+      "detail": "In 2019, numbers-only and the best simple rule were near-tied: 36 vs 38 false alarms."
+    },
+    {
+      "name": "Year views disclose that only two methods are reported by year",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Test page deep-links the selected year (/test?year=2019)",
+      "pass": true,
+      "detail": "http://127.0.0.1:4173/test?year=2019"
+    },
+    {
+      "name": "Test flow produced no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Cut ledger shows KEPT, CUT, CUT ours-first",
+      "pass": true,
+      "detail": "[\"KEPT\",\"CUT\",\"CUT\"]"
+    },
+    {
+      "name": "Spec toggle switches verdict, false alarms, bar status, and penalty",
+      "pass": true,
+      "detail": "shipped → cut → shipped"
+    },
+    {
+      "name": "Cut flow produced no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile: deep-linked flag opens as a modal sheet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile: page scroll locks behind the sheet",
+      "pass": true,
+      "detail": "hidden"
+    },
+    {
+      "name": "Mobile: Escape closes the sheet and unlocks scroll",
+      "pass": true,
+      "detail": "\"\""
+    },
+    {
+      "name": "Mobile: tapping a row opens the sheet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile: Close button closes the sheet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile flow produced no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reduced motion: transitions collapse to near-zero",
+      "pass": true,
+      "detail": "{\"seg\":\"1e-06s\"}"
+    },
+    {
+      "name": "Reduced motion: hero still shows the static proof state",
+      "pass": true,
+      "detail": "10.0%→6.7%"
+    }
+  ]
+}
