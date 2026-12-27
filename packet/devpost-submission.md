@@ -8,14 +8,14 @@ Paste-ready submission pack for Aaron. Everything below is on disk and verified 
 | --- | --- |
 | **Project title** | Dilution Watch |
 | **Tagline (one line)** | Which small-caps dilute you next? A weekly review queue with 27% fewer false alarms than the best simple rule — and an AI feature we tested, then cut. |
-| **Pitch (~50 words)** | Dilution Watch is a weekly review queue for retail holders of small-cap stocks. It flags company-years most likely to dilute existing holders next year, with 27% fewer false alarms than the best simple rule — 70 versus 96 among 320 flags from 3,204 company-years. We tried AI filing analysis; it hurt, so we cut it. *(55 words)* |
+| **Pitch (~50 words)** | Dilution Watch is a weekly review queue for retail holders of small-cap stocks. It flags company-years most likely to dilute existing holders next year, with 27% fewer false alarms than the best simple rule: 70 versus 96 among 320 flags from 3,204 company-years. We tried AI filing analysis; it hurt, so we cut it. *(54 words)* |
 | **Live demo URL** | **BLOCKED — not deployed.** Local production preview only: `http://127.0.0.1:4173` (run `npm run build && npm run preview`). See §12. |
 | **Repository** | Local path only: `/Users/aaronqin/.config/freebuff-desktop/local-projects/92dec6b4-107d-48c1-9f6a-ba25e367b6ce` — no remote, not published. See §12. |
-| **Test count** | 73 automated tests passing (22 integration / 16 results logic / 35 queue logic) + 179 real-browser QA checks passing + production build passing |
+| **Test count** | 74 automated tests passing (23 integration / 16 results logic / 35 queue logic) + 249 real-browser QA checks passing + production build passing |
 | **Thumbnail** | `packet/thumbnail-1536x1024.png` — 1536×1024 PNG, 3:2 |
 | **Screenshots** | 16 PNGs in `packet/screenshots/` (10 desktop 2880×1800 = 1440×900 @2×; 6 mobile 750×1624 = 375×812 @2×) |
 | **GIFs** | `packet/gifs/gif-1-queue-why-flagged.gif` (960×600, 9.8 s) and `packet/gifs/gif-2-year-toggle.gif` (960×600, 11.2 s) |
-| **Video** | Not recorded. Timed 72-second script + shot list in `packet/video-script.md`; recording/upload is Aaron's step. |
+| **Video** | Not recorded. Timed 78-second script + shot list in `packet/video-script.md`; recording/upload is Aaron's step. |
 | **Claim audit** | `packet/claim-audit.md` — every number reconciled to the locked fact card; forbidden-claim checklist PASS |
 | **QA log** | `packet/qa-log.md` — eight passes with findings, fixes, and retests |
 | **Open question before upload** | Year-split additivity: 42 + 36 = 78 ≠ 70 and 59 + 38 = 97 ≠ 96 in the source facts. Shown as reported, never summed. Confirm with the evaluation owner before upload (see §13). |
@@ -32,9 +32,9 @@ Dilution Watch
 
 Which small-caps dilute you next? A weekly review queue with 27% fewer false alarms than the best simple rule — and an AI feature we tested, then cut.
 
-### Pitch (short description, 55 words)
+### Pitch (short description, 54 words)
 
-Dilution Watch is a weekly review queue for retail holders of small-cap stocks. It flags company-years most likely to dilute existing holders next year, with 27% fewer false alarms than the best simple rule — 70 versus 96 among 320 flags from 3,204 company-years. We tried AI filing analysis; it hurt, so we cut it.
+Dilution Watch is a weekly review queue for retail holders of small-cap stocks. It flags company-years most likely to dilute existing holders next year, with 27% fewer false alarms than the best simple rule: 70 versus 96 among 320 flags from 3,204 company-years. We tried AI filing analysis; it hurt, so we cut it.
 
 ---
 
@@ -112,7 +112,7 @@ Every feature below exists and works in the build:
 - **The Test chart and year toggle**: proportional 0–100 bars, direct value labels, "lower is better", ours-first order, 76.8 target line on the combined view, key-comparison callout, per-bar notes, related context, and a matching accessible table; 2018 and 2019 views update every element together.
 - **The Cut ledger and spec inspector**: KEPT/CUT stamps, hatch pattern for the cut numbers+text bar, 12.9% penalty, and a two-spec toggle with verdict, reads-text answer, false alarms, bar status, and comparisons.
 - **Ownership-slice slider**: mouse, touch, and arrow-key operation; live percentage readout with a screen-reader summary.
-- **Accessibility**: skip link, semantic landmarks and heading order, visible focus, described controls, chart text summary plus data table, non-color encodings (labels, stamps, hatch), reduced-motion support, mobile tap targets, and keyboard focus management on open/close.
+- **Accessibility**: skip link, semantic landmarks and heading order, visible focus, described controls, chart text summary plus data table, non-color encodings (labels, stamps, hatch), reduced-motion support, tap targets of at least 36 px on every control and standalone link, keyboard focus management on open/close, and a mobile sheet that traps focus, makes the background inert, locks scroll, and returns focus to the row on close.
 - **Resilience states**: lazy-route loading state, recoverable error boundary, 404 page, and a designed message if CSV generation fails.
 - **Responsive layouts** at 1440, 820 tablet, and 375 widths with no horizontal overflow.
 
@@ -122,7 +122,7 @@ Every feature below exists and works in the build:
 2. **A source inconsistency in the year split.** The reported year figures (2018: 42 vs 59; 2019: 36 vs 38) do not sum to the reported combined totals (70 vs 96). We did not silently adjust a number. Combined and year views are separate toggled datasets, there is no stacked chart, and each year view says the year figures are shown as reported and are not added to the combined totals. (Open for Aaron/Muse to confirm with the evaluation owner — see §13.)
 3. **No row-level data.** The evaluation's 320 flags are not included, so inventing real-looking companies would have been dishonest. Instead the queue is built from 24 explicitly illustrative records, and "illustrative" is carried into row labels, the detail panel, the CSV file name, and each CSV row.
 4. **A toggle that could desynchronize a chart.** Headline, bars, callout, notes, context, and table all come from one `getTestView(period)` model. Automated browser checks assert that clicking 2018 or 2019 changes all of them together and that bar widths are proportional (70.0, 79.0, 92.0, 96.0 on a 0–100 scale; target line at 76.8%).
-5. **A sticky detail panel that stole the scroll.** Focusing the panel on open made the page jump. We focus with `preventScroll` and verified that opening a flag does not move the page; on mobile the panel is a modal sheet with scroll lock.
+5. **A sticky detail panel that stole the scroll.** Focusing the panel on open made the page jump. We focus with `preventScroll` and verified that opening a flag does not move the page; on mobile the panel is a modal sheet with scroll lock, a focus trap, and an inert background.
 6. **Static hosting and deep links.** The app is a static single-page build, so refresh on `/method` or `/queue?flag=ILL-03` needs a fallback. `public/_redirects`, `netlify.toml`, and `vercel.json` are included so the same build works on common static hosts without server code.
 
 ### Accomplishments
@@ -131,7 +131,7 @@ Every feature below exists and works in the build:
 - **A negative ablation that changed the product and stayed visible:** The Cut shows text-only 92, numbers + text 79, numbers-only 70, and why the pre-named model missed its 20% bar. Nothing in the product markets the cut AI feature.
 - **Labeling at the point of use:** verified result vs illustrative records vs illustrative arithmetic are separated in the UI itself (stamps, notices, captions, CSV filename and rows) — a judge never has to guess what is real.
 - **One source of truth for numbers:** the audit found two hard-coded restatements (a 27.0833 literal and a "27%") and replaced them with shared derived constants. Tests assert the exact displayed strings.
-- **Evidence across the stack:** 73 automated tests, 179 real-browser checks (three viewport widths, console/network cleanliness, overflow, clipped text, keyboard flow, persistence, CSV downloads, reduced motion), 16 screenshots, 2 GIFs, and a text-diffed thumbnail.
+- **Evidence across the stack:** 74 automated tests, 249 real-browser checks (1440, 375, and 320 px across all routes plus tablet 820 on the core routes; console/network cleanliness, overflow, clipped text, whole-shell tap targets, keyboard flow, mobile focus trap and inert background, persistence, CSV downloads, reduced motion), 16 screenshots, 2 GIFs, and a text-diffed thumbnail.
 
 ### What we learned
 
@@ -248,7 +248,7 @@ No tickers, currency symbols, extra numbers, logos, or paid-tracker comparisons.
 
 ## 5. Video
 
-No video file exists. `packet/video-script.md` contains a timed 72-second script with a shot list, exact narration, burned-in captions, a 45-second cut-down, and recording/upload steps. Proof appears by 0:28, the 2019 near-tie follows, The Cut carries the ablation, and the close returns to the weekly decision. If video is optional, use the two GIFs. **Upload placeholder:** `[video URL — to be added by Aaron after recording]`.
+No video file exists. `packet/video-script.md` contains a timed 78-second script with a shot list, exact narration, burned-in captions, a 45-second cut-down, and recording/upload steps. Proof appears at 0:27, the 2019 near-tie follows, The Cut carries the ablation, and the close returns to the weekly decision. If video is optional, use the two GIFs. **Upload placeholder:** `[video URL — to be added by Aaron after recording]`.
 
 ---
 
@@ -300,9 +300,9 @@ Do not add sponsor technologies that are not integrated.
 
 ## 10. Test and QA counts (exact)
 
-- **Automated tests:** 73 passing — `src/test/app.test.tsx` 22, `src/lib/results.test.ts` 16, `src/lib/queue.test.ts` 35. Command: `npm test`.
+- **Automated tests:** 74 passing — `src/test/app.test.tsx` 23, `src/lib/results.test.ts` 16, `src/lib/queue.test.ts` 35. Command: `npm test`.
 - **Production build:** passing — `npm run build` (`tsc -b && vite build`).
-- **Browser QA:** 179/179 checks passing — `npm run qa:check`, report in `qa/qa-report.json` (run against the local production preview at 1440×900, 375×812, and 820×1180).
+- **Browser QA:** 249/249 checks passing — `npm run qa:check`, report in `qa/qa-report.json` (run against the local production preview: all 11 routes at 1440×900, 375×812, and 320×640, plus tablet 820×1180 on the four core routes, plus keyboard/state/focus-trap/reduced-motion checks).
 - **Human/visual QA:** eight passes in `packet/qa-log.md`; screenshots and GIF frames inspected visually.
 - **Assets:** 16 screenshots, 2 GIFs, 1 thumbnail.
 
@@ -334,6 +334,7 @@ Do not add sponsor technologies that are not integrated.
 - [x] Thumbnail text matches the allowed list exactly (verified by script + eye); no extra numbers, tickers, or currency symbols.
 - [x] No invented affiliation, users, partnerships, field testing, or deployment claims.
 - [x] No secrets, API keys, analytics, or network calls in client code.
+- [x] Mobile detail sheet is modal: Tab stays inside the dialog, the background is inert, Escape closes and returns focus to the row; 320 px reflow has no horizontal scroll.
 - [ ] **Open — Aaron/Muse:** confirm year-split additivity with the evaluation owner (§13) before upload.
 - [ ] **Open — Aaron:** deploy, record video (if required), push repo, and submit (none done by the builder).
 

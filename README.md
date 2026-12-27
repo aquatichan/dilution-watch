@@ -42,7 +42,7 @@ Requirements: Node **20.19+ or 22.12+** (built and verified with Node 26.3.0, np
 ```bash
 npm install        # install dependencies
 npm run dev        # dev server at http://127.0.0.1:5173
-npm test           # 73 automated tests (Vitest + Testing Library + jsdom)
+npm test           # 74 automated tests (Vitest + Testing Library + jsdom)
 npm run build      # type-check (tsc -b) and production build into dist/
 npm run preview    # serve the production build at http://127.0.0.1:4173
 ```
@@ -51,7 +51,7 @@ The preview server must be running for the browser QA and capture scripts below 
 
 | Script | What it does | Needs |
 | --- | --- | --- |
-| `npm run qa:check` | 179 real-browser checks: every route at 1440, 375, and tablet 820 (console/network errors, horizontal overflow, off-screen elements, clipped text, fonts), keyboard flow (skip link, slider, Enter/Esc on rows, focus return, CTA focus), review marks + reload persistence, CSV downloads (default, filtered, BOM, labels), empty state, year toggle + bar proportions + 76.8 target line + deep links, cut spec toggle, mobile modal sheet + scroll lock, reduced motion. Writes `qa/qa-report.json`; exits non-zero on failure. | preview running; a Chromium binary |
+| `npm run qa:check` | 249 real-browser checks: every route at 1440×900, 375×812, and 320×640, plus tablet 820×1180 on the four core routes (console/network errors, horizontal overflow, off-screen elements, clipped text, fonts, whole-shell tap-target sweep); keyboard flow (skip link, slider, Enter/Esc on rows, focus return, CTA focus); review marks + reload persistence; CSV downloads (default, filtered, BOM, labels); empty state and flag/filter conflict; year toggle + bar proportions + 76.8 target line + deep links; cut spec toggle; mobile sheet with dialog semantics, scroll lock, focus trap, inert background, Escape focus return; reduced motion. Writes `qa/qa-report.json`; exits non-zero on failure. | preview running; a Chromium binary |
 | `npm run qa:shots` | Captures the 16 screenshots in `packet/screenshots/` (desktop 1440×900 and mobile 375×812 at 2× DPR). | preview running; Chromium |
 | `npm run qa:gifs` | Captures and encodes the 2 GIFs in `packet/gifs/` (injects a caption bar and cursor overlay at capture time only). | preview running; Chromium; `ffmpeg` on PATH |
 | `npm run qa:thumbnail` | Renders `design/thumbnail.html` to `packet/thumbnail-1536x1024.png` and checks dimensions, loaded fonts, safe margins, and that visible text exactly equals the allowed thumbnail words. | Chromium (serves the project files itself) |
@@ -62,9 +62,9 @@ Browser resolution (`scripts/lib/browser.mjs`): `CHROME_PATH` if set → Playwri
 
 ## Tests and QA status
 
-- **Automated tests: 73 passing** in 3 files — `src/test/app.test.tsx` (22 integration tests across all routes and states), `src/lib/results.test.ts` (16 tests on derived numbers and test views), `src/lib/queue.test.ts` (35 tests on filtering, sorting, tiers, statuses, URL parsing, CSV, and driver explanations).
-- **Production build: passing** (`tsc -b && vite build`; JS entry ~281 kB raw / ~89 kB gzip, CSS ~10.7 kB gzip, lazy-loaded page chunks).
-- **Browser QA: 179/179 checks passing** (`qa/qa-report.json`).
+- **Automated tests: 74 passing** in 3 files — `src/test/app.test.tsx` (23 integration tests across all routes and states), `src/lib/results.test.ts` (16 tests on derived numbers and test views), `src/lib/queue.test.ts` (35 tests on filtering, sorting, tiers, statuses, URL parsing, CSV, and driver explanations).
+- **Production build: passing** (`tsc -b && vite build`; JS entry 280.74 kB / 88.62 kB gzip, CSS 55.56 kB / 10.77 kB gzip, lazy-loaded page chunks).
+- **Browser QA: 249/249 checks passing** (`qa/qa-report.json`).
 - **Assets:** 16 screenshots, 2 GIFs, 1 thumbnail (1536×1024).
 - Full pass-by-pass record, findings, fixes, and unresolved issues: [`packet/qa-log.md`](packet/qa-log.md).
 
@@ -108,7 +108,7 @@ packet/
   devpost-submission.md      paste-ready Devpost packet
   claim-audit.md             number/claim audit and grep evidence
   qa-log.md                  eight QA passes with findings, fixes, and retests
-  video-script.md            timed 72-second script + shot list (video not recorded)
+  video-script.md            timed 78-second script + shot list (video not recorded)
   screenshots/               16 PNGs (desktop 2880×1800, mobile 750×1624)
   gifs/                      2 GIFs (960×600)
   thumbnail-1536x1024.png    Devpost thumbnail
@@ -124,7 +124,7 @@ Queue state lives in the URL: `?year=all|2018|2019`, `?tier=all|high|medium|low`
 
 ## Design system
 
-Editorial ledger on warm paper: ink `#1c1a16`, paper `#f3ecdd`, alarm vermilion `#c13b20`, ours/keep green `#1e5a46`, baseline `#7b6f5c`, amber hatch `#9a5f12`, slate `#4d6172`. Fraunces Variable for display, Public Sans Variable for text, IBM Plex Mono for numerals and labels (self-hosted via Fontsource). Square corners, hairline rules, one hard offset shadow per card. Color is never the only signal: bars carry text labels and values, statuses carry words and stamps, and the numbers+text bar is hatched. Motion is limited to the slider transition and respects `prefers-reduced-motion`.
+Editorial ledger on warm paper: ink `#1c1a16`, paper `#f2ebdc`, alarm vermilion `#c13b20`, ours/keep green `#1e5a46`, baseline `#7b6f5c`, amber hatch `#9a5f12`, slate `#4d6172`. Fraunces Variable for display, Public Sans Variable for text, IBM Plex Mono for numerals and labels (self-hosted via Fontsource). Square corners, hairline rules, one hard offset shadow per card. Color is never the only signal: bars carry text labels and values, statuses carry words and stamps, and the numbers+text bar is hatched. Motion is limited to the slider transition and respects `prefers-reduced-motion`.
 
 ---
 
