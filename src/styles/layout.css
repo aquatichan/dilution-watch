@@ -1,0 +1,403 @@
+/* ============================================================
+   Shell: header, footer, page frame, status pages, notices
+   ============================================================ */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  min-height: 62px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--ink);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 640;
+  letter-spacing: -0.012em;
+  line-height: 1;
+}
+
+.slice-mark {
+  flex: none;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-right: -10px;
+}
+
+.nav-link {
+  padding: 8px 11px;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 560;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+.nav-link.is-active,
+.nav-link[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--alarm);
+}
+
+/* ---------- Main & page frame ---------- */
+
+.site-main {
+  flex: 1 0 auto;
+}
+
+.site-main:focus {
+  outline: none;
+}
+
+.page {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 38px 32px 64px;
+}
+
+.page.wide {
+  max-width: var(--wrap-wide);
+}
+
+.page-head {
+  max-width: 900px;
+  margin-bottom: 24px;
+}
+
+.page-head h1 {
+  font-size: clamp(2.3rem, 4.6vw, 3.6rem);
+  font-weight: 580;
+  line-height: 1.02;
+  margin: 8px 0 12px;
+}
+
+.page-lede {
+  max-width: 840px;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  margin-top: 36px;
+  background: var(--paper-deep);
+  border-top: 1.5px solid var(--ink);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.55fr 1.3fr;
+  gap: 28px 40px;
+  padding-top: 26px;
+  padding-bottom: 34px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 640;
+  line-height: 1;
+}
+
+.footer-line {
+  margin: 0;
+  max-width: 320px;
+}
+
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-nav a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  text-decoration: underline;
+}
+
+.footer-fact {
+  margin: 0;
+}
+
+/* ---------- Result band, illustrative notice ---------- */
+
+.result-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-bottom: 16px;
+  padding: 13px 18px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--keep);
+  font-size: 16.5px;
+  line-height: 1.5;
+}
+
+.result-band p {
+  margin: 0;
+}
+
+.result-band a {
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.illustrative-notice {
+  margin-bottom: 20px;
+  padding: 11px 16px 12px;
+  background: var(--alarm-tint);
+  border: 1.5px dashed var(--alarm);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.illustrative-notice p {
+  margin: 0;
+}
+
+.notice-label {
+  margin-right: 6px;
+  color: var(--alarm-deep);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------- Loading, error, not-found ---------- */
+
+.page-loading {
+  min-height: 52vh;
+}
+
+.loading-title {
+  margin: 8px 0 20px;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 580;
+}
+
+.skeleton-lines {
+  display: grid;
+  gap: 10px;
+  max-width: 640px;
+  margin-bottom: 18px;
+}
+
+.skeleton-lines span {
+  display: block;
+  height: 16px;
+  background: var(--paper-deep);
+  animation: skeleton-pulse 1.2s ease-in-out infinite alternate;
+}
+
+.skeleton-lines span:nth-child(1) {
+  width: 72%;
+}
+
+.skeleton-lines span:nth-child(2) {
+  width: 56%;
+}
+
+.skeleton-lines span:nth-child(3) {
+  width: 64%;
+}
+
+.loading-note {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+@keyframes skeleton-pulse {
+  from {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.error-page,
+.notfound-page {
+  min-height: 52vh;
+  padding-top: 64px;
+}
+
+.error-page h1,
+.notfound-page h1 {
+  margin: 10px 0 14px;
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  font-weight: 580;
+  line-height: 1.02;
+}
+
+.error-page .hero-actions,
+.notfound-page .hero-actions {
+  margin-top: 24px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .wrap {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .page {
+    padding: 28px 20px 52px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-fact {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+
+  .wrap {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .page {
+    padding: 22px 18px 44px;
+  }
+
+  .header-inner {
+    gap: 2px 12px;
+    padding-top: 9px;
+    padding-bottom: 6px;
+  }
+
+  .brand-name {
+    font-size: 20px;
+  }
+
+  .site-nav {
+    width: 100%;
+    margin-left: -7px;
+    margin-right: 0;
+    gap: 0;
+  }
+
+  .nav-link {
+    padding: 6px 7px;
+    font-size: 13px;
+  }
+
+  .page-head {
+    margin-bottom: 18px;
+  }
+
+  .page-head h1 {
+    font-size: clamp(2.05rem, 9.6vw, 2.6rem);
+  }
+
+  .page-lede {
+    font-size: 16.5px;
+  }
+
+  .result-band {
+    padding: 12px 14px;
+    font-size: 15.5px;
+  }
+
+  .illustrative-notice {
+    font-size: 14.5px;
+    padding: 10px 12px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-top: 22px;
+    padding-bottom: 28px;
+  }
+
+  .footer-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+}

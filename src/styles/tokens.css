@@ -1,0 +1,459 @@
+/* ============================================================
+   Dilution Watch — tokens, reset, and shared primitives
+   Direction: editorial ledger. Warm paper, ink, ruled lines,
+   one alarm accent. Semantic colors always pair with text,
+   shape, or pattern.
+   ============================================================ */
+
+:root {
+  --paper: #f2ebdc;
+  --paper-deep: #e8dec9;
+  --card: #faf6ec;
+  --ink: #1c1a16;
+  --ink-2: #423d34;
+  --ink-3: #675f52;
+  --rule: #cdbfa6;
+  --rule-soft: #ded3be;
+  --rule-strong: #9a8c73;
+
+  /* Semantic accents */
+  --alarm: #c13b20;
+  --alarm-deep: #9b2c15;
+  --alarm-tint: #f4d9cf;
+  --keep: #1e5a46;
+  --keep-deep: #164535;
+  --keep-tint: #d8e6df;
+  --base: #7b6f5c;
+  --base-tint: #e3d9c6;
+  --amber: #9a5f12;
+  --amber-tint: #f0e0c4;
+  --slate: #4d6172;
+  --focus: #0b4fbe;
+  --on-alarm: #fff8ee;
+
+  --font-display: "Fraunces Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "Public Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --shadow-print: 6px 6px 0 var(--ink);
+  --shadow-print-sm: 3px 3px 0 var(--ink);
+  --header-h: 64px;
+  --wrap: 1240px;
+  --wrap-wide: 1340px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  font-weight: 420;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 580;
+  line-height: 1.06;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--alarm-deep);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  border-radius: 0;
+}
+
+img,
+svg {
+  display: block;
+}
+
+ul,
+ol {
+  margin: 0;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 12px;
+  z-index: 300;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 650;
+  text-decoration: none;
+  border: 2px solid var(--paper);
+}
+
+.skip-link:focus {
+  top: 10px;
+  color: var(--paper);
+}
+
+/* ---------- Micro labels and editorial marks ---------- */
+
+.micro-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  line-height: 1.4;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+
+.kicker::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--alarm);
+}
+
+.section-title {
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 8px;
+}
+
+.section-title-lg {
+  font-size: clamp(1.7rem, 2.7vw, 2.35rem);
+  font-weight: 570;
+  line-height: 1.08;
+  margin: 0 0 8px;
+}
+
+.stamp {
+  display: inline-block;
+  padding: 2px 7px;
+  border: 1.5px solid var(--alarm);
+  color: var(--alarm-deep);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  white-space: nowrap;
+  transform: rotate(-2deg);
+}
+
+.stamp-xs {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-width: 1.25px;
+  transform: none;
+}
+
+.stamp-verified {
+  border-color: var(--keep);
+  color: var(--keep-deep);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background-color 120ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-print-sm);
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--alarm);
+  border-color: var(--ink);
+  color: var(--on-alarm);
+  font-weight: 700;
+  box-shadow: var(--shadow-print-sm);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--alarm-deep);
+  color: var(--on-alarm);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.btn-lg {
+  min-height: 52px;
+  padding: 14px 22px;
+  font-size: 17px;
+}
+
+.btn-outline {
+  background: transparent;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--card);
+}
+
+.btn-quiet {
+  min-height: 40px;
+  padding: 8px 6px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.btn-quiet:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+.text-link {
+  font-size: 16px;
+  font-weight: 650;
+  text-decoration-thickness: 2px;
+  white-space: nowrap;
+}
+
+/* ---------- Swatches ---------- */
+
+.swatch {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-deep);
+}
+
+.swatch.is-ours {
+  background: var(--keep);
+  border-color: var(--keep-deep);
+}
+
+.swatch.is-baseline {
+  background: var(--base);
+  border-color: var(--ink);
+}
+
+.swatch.is-textonly {
+  background: var(--slate);
+  border-color: var(--slate);
+}
+
+.swatch.is-textplus {
+  background-color: var(--amber-tint);
+  border-color: var(--amber);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--amber) 0 2px,
+    transparent 2px 5px
+  );
+}
+
+/* ---------- Tier badge ---------- */
+
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px 2px 5px;
+  border: 1px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.tier-high {
+  color: var(--alarm-deep);
+  background: var(--alarm-tint);
+}
+
+.tier-medium {
+  color: var(--ink);
+  background: var(--amber-tint);
+}
+
+.tier-low {
+  color: var(--ink-2);
+  background: var(--paper-deep);
+}
+
+/* ---------- Range input ---------- */
+
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 10px;
+  background: var(--paper-deep);
+  border: 1.5px solid var(--ink);
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  background: var(--alarm);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.range::-moz-range-track {
+  height: 10px;
+  background: var(--paper-deep);
+  border: 1.5px solid var(--ink);
+}
+
+.range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  background: var(--alarm);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.range:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
