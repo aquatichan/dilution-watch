@@ -123,6 +123,10 @@ ol {
   outline-offset: 2px;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .sr-only {
   position: absolute !important;
   width: 1px;
@@ -317,6 +321,10 @@ ol {
 }
 
 .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 2px;
   font-size: 16px;
   font-weight: 650;
   text-decoration-thickness: 2px;

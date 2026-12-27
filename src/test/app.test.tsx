@@ -50,6 +50,21 @@ describe("home page", () => {
     expect(document.title).toBe("Dilution Watch — Which small-caps dilute you next?");
   });
 
+  it("primary CTA opens the queue with the top flag selected and focused", async () => {
+    const user = userEvent.setup();
+    renderApp("/");
+    await user.click(screen.getByRole("link", { name: /review the flagged list/i }));
+    const panel = await screen.findByRole("region", { name: "ILL-01" });
+    expect(panel).toHaveTextContent("share count growth (+34% year over year)");
+    await waitFor(() => expect(panel).toHaveFocus());
+    expect(
+      screen.getByRole("button", { name: /^Rank 1\. Illustrative flag ILL-01\./ }),
+    ).toHaveAttribute("aria-current", "true");
+    expect(screen.getByTestId("queue-count")).toHaveTextContent(
+      "Showing 24 of 24 illustrative flags",
+    );
+  });
+
   it("ownership-slice slider updates the stake with exact arithmetic", () => {
     renderApp("/");
     const region = screen.getByRole("region", { name: "Dilution is a silent tax on your slice." });
@@ -121,8 +136,12 @@ describe("review queue", () => {
     );
 
     const notice = screen.getByRole("complementary", { name: "About the queue records" });
-    expect(notice).toHaveTextContent("These 24 flags are illustrative records made to show how the queue works.");
-    expect(notice).toHaveTextContent("They are not real companies and not model output.");
+    expect(notice).toHaveTextContent(
+      "These 24 flags are illustrative records, not real companies or model output.",
+    );
+    expect(notice).toHaveTextContent(
+      "The real test produced 320 flags; row-level data is not included in this demo.",
+    );
 
     expect(within(flagList()).getAllByRole("listitem")).toHaveLength(24);
     expect(screen.getByTestId("queue-count")).toHaveTextContent("Showing 24 of 24 illustrative flags");
@@ -581,6 +600,17 @@ describe("the cut page", () => {
     await user.click(within(spec).getByRole("button", { name: "Numbers only (shipped)" }));
     expect(card).toHaveTextContent("Shipped");
     expect(card).toHaveTextContent("70 of 320 flags");
+
+    const findings = screen
+      .getByRole("heading", { level: 2, name: "What the test showed" })
+      .closest("section");
+    expect(findings).toHaveTextContent(
+      "The pre-named numbers+text model produced 79 false alarms among 320 flags: 17.7% fewer than the best simple rule’s 96, short of the pre-registered 20% bar (76.8 or fewer).",
+    );
+    expect(findings).toHaveTextContent("Text-only produced 92 false alarms.");
+    expect(findings).toHaveTextContent(
+      "Adding filing text hurt by 12.9% versus numbers-only on the false-alarm comparison used in the test (79 vs 70).",
+    );
 
     expect(
       screen.getByRole("heading", { level: 2, name: "What we do not claim" }),

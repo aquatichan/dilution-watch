@@ -36,7 +36,7 @@ export default function HomePage() {
           <div className="hero-copy">
             <p className="kicker">For retail holders of small-cap stocks</p>
             <h1 id="home-title" className="hero-title">
-              Which small-caps dilute you next?
+              Which <span className="nowrap">small-caps</span> dilute you next?
             </h1>
             <p className="hero-lede">
               Dilution Watch is a weekly review queue. It flags the top 10% of small-cap company-years
@@ -66,7 +66,11 @@ export default function HomePage() {
             </div>
 
             <div className="hero-actions">
-              <Link className="btn btn-primary btn-lg" to="/queue?flag=ILL-01">
+              <Link
+                className="btn btn-primary btn-lg"
+                to="/queue?flag=ILL-01"
+                state={{ focusPanel: true }}
+              >
                 Review the flagged list <span aria-hidden="true">→</span>
               </Link>
               <Link className="text-link" to="/test">
@@ -93,7 +97,11 @@ export default function HomePage() {
           <ol className="index-list">
             {INDEX_ROWS.map((row) => (
               <li key={row.num}>
-                <Link to={row.to} className="index-row">
+                <Link
+                  to={row.to}
+                  className="index-row"
+                  state={row.to.startsWith("/queue") ? { focusPanel: true } : undefined}
+                >
                   <span className="index-num" aria-hidden="true">
                     {row.num}
                   </span>

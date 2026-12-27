@@ -4,3 +4,6 @@ dist
 *.local
 qa/tmp
 .vite
+qa-preview.log
+qa/screens-raw
+tsconfig.tsbuildinfo

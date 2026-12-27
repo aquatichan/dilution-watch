@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { FlagDetail } from "../components/FlagDetail";
 import { IconCheck, IconMinus } from "../components/Marks";
 import { TierBadge } from "../components/TierBadge";
@@ -29,11 +29,12 @@ import {
 } from "../lib/queue";
 
 const TOTAL = ILLUSTRATIVE_FLAGS.length;
-const ILLUSTRATIVE_NOTICE = `These ${TOTAL} flags are illustrative records made to show how the queue works. They are not real companies and not model output. The real test produced ${FACT.dataset.flags} flags; row-level data is not included in this demo.`;
+const ILLUSTRATIVE_NOTICE = `These ${TOTAL} flags are illustrative records, not real companies or model output. The real test produced ${FACT.dataset.flags} flags; row-level data is not included in this demo.`;
 const SORT_KEYS: SortKey[] = ["rank", "tier", "driver", "year"];
 
 export default function QueuePage() {
   usePageTitle("Review queue");
+  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const parsed = useMemo(() => parseQueueQuery(searchParams), [searchParams]);
   const { filters, sort, flagId } = parsed;
@@ -47,6 +48,11 @@ export default function QueuePage() {
   const panelRef = useRef<HTMLDivElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
   const shouldFocusPanel = useRef(false);
+  // When another view links straight to a flag (for example the home CTA), move focus
+  // into the panel once so keyboard and screen-reader users land on the opened flag.
+  const focusOnLoad = useRef(
+    Boolean((location.state as { focusPanel?: boolean } | null)?.focusPanel),
+  );
 
   const shown = useMemo(
     () => selectFlags(ILLUSTRATIVE_FLAGS, filters, statuses, sort),
@@ -121,11 +127,13 @@ export default function QueuePage() {
     }, 0);
   }, [setParams]);
 
-  // Move focus into the detail panel after a user opens a flag.
+  // Move focus into the detail panel after a user opens a flag or arrives from a flag link.
   useEffect(() => {
-    if (selected && shouldFocusPanel.current) {
+    if (selected && (shouldFocusPanel.current || focusOnLoad.current)) {
       shouldFocusPanel.current = false;
-      panelRef.current?.focus();
+      focusOnLoad.current = false;
+      // preventScroll keeps the page from jumping when the sticky panel receives focus.
+      panelRef.current?.focus({ preventScroll: true });
     }
   }, [selected]);
 
@@ -204,8 +212,8 @@ export default function QueuePage() {
         <p className="kicker">The decision screen</p>
         <h1>Review queue</h1>
         <p className="page-lede">
-          Start at the top. Open a flag to see why it was raised, then mark it reviewed or deprioritize
-          it. Each mark lowers the noise for your next look.
+          Open a flag to see why it was raised, then mark it reviewed or deprioritize it. Each mark
+          lowers the noise for your next look.
         </p>
       </header>
 
@@ -354,8 +362,8 @@ export default function QueuePage() {
             </button>
           </div>
           <p className="export-hint">
-            The export contains the {shown.length === TOTAL ? "currently shown" : "currently filtered"}{" "}
-            rows in this order, with the illustrative label and the verified source note on every row.
+            Exports the {shown.length} rows shown, in this order, with the illustrative label and the
+            verified source note on every row.
           </p>
           <div aria-live="polite">
             {exportNote && <p className="export-note">{exportNote}</p>}

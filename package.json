@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "qa:shots": "node scripts/capture.mjs",
     "qa:gifs": "node scripts/capture-gifs.mjs",
-    "qa:thumbnail": "node scripts/capture-thumbnail.mjs"
+    "qa:thumbnail": "node scripts/capture-thumbnail.mjs",
+    "qa:check": "node scripts/qa-check.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^6.0.0",

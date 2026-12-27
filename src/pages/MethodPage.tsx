@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { FACT } from "../data/facts";
 import { usePageTitle } from "../hooks/usePageTitle";
 import {
+  IMPROVEMENT_VS_SIMPLE,
   PRE_NAMED_IMPROVEMENT,
   PRE_REGISTERED_TARGET_ALARMS,
   TEXT_PENALTY_VS_NUMBERS_ONLY,
@@ -31,11 +32,11 @@ const GLOSSARY: { term: string; def: string }[] = [
   },
   {
     term: "Numbers-only model (ours)",
-    def: `The shipped method. It reads numeric signals only and produced ${FACT.methods.numbersOnly.falseAlarms} false alarms among the ${FACT.dataset.flags} flags: ${formatPct(27.0833)} fewer than the best simple rule. It is an observed held-out result with model selection disclosed, not a pre-registered pass.`,
+    def: `The shipped method. It reads numeric signals only and produced ${FACT.methods.numbersOnly.falseAlarms} false alarms among the ${FACT.dataset.flags} flags: ${formatPct(IMPROVEMENT_VS_SIMPLE)} fewer than the best simple rule. It is an observed held-out result with model selection disclosed, not a pre-registered pass.`,
   },
   {
     term: "Pre-named numbers+text model",
-    def: `The model named in advance to test whether reading filings helps. It produced ${FACT.methods.numbersPlusText.falseAlarms} false alarms: ${formatPct(PRE_NAMED_IMPROVEMENT)} fewer than the best simple rule, which missed its pre-registered bar.`,
+    def: `The model named in advance to test whether reading filings helps. It produced ${FACT.methods.numbersPlusText.falseAlarms} false alarms: ${formatPct(PRE_NAMED_IMPROVEMENT)} fewer than the best simple rule's ${FACT.methods.bestSimpleRule.falseAlarms}. That missed the pre-registered bar.`,
   },
   {
     term: "Text-only model",

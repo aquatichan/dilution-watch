@@ -839,7 +839,55 @@
   }
 
   .review-progress {
-    padding: 11px 13px 10px;
+    padding: 9px 12px 8px;
+    margin-bottom: 11px;
+  }
+
+  .progress-head .section-title {
+    font-size: 19px;
+  }
+
+  .progress-bar {
+    margin: 6px 0 5px;
+  }
+
+  .progress-counts {
+    font-size: 14px;
+  }
+
+  .progress-note {
+    display: none;
+  }
+
+  .queue-controls {
+    gap: 7px 8px;
+    margin-bottom: 10px;
+  }
+
+  .control-field {
+    gap: 3px;
+  }
+
+  .control-field select {
+    height: 42px;
+    font-size: 14px;
+    padding-left: 9px;
+    padding-right: 28px;
+  }
+
+  .export-hint {
+    font-size: 12.5px;
+    margin-bottom: 5px;
+  }
+
+  .queue-count-row {
+    margin-bottom: 2px;
+  }
+
+  .queue-count-row .btn {
+    min-height: 42px;
+    padding: 9px 13px;
+    font-size: 14px;
   }
 
   .detail-status-actions {

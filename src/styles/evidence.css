@@ -461,10 +461,17 @@
 .limits-link {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
-  margin: 14px 0 0;
+  gap: 2px 22px;
+  margin: 10px 0 0;
   font-size: 15.5px;
   font-weight: 600;
+}
+
+.limits-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 4px 0;
 }
 
 /* ============================================================
@@ -664,6 +671,28 @@
 
 /* ---------- Spec inspector ---------- */
 
+.cut-findings {
+  margin: 0 0 22px;
+  padding: 2px 0 2px 16px;
+  border-left: 4px solid var(--ink);
+}
+
+.cut-findings .section-title {
+  margin-bottom: 5px;
+}
+
+.cut-findings p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.55;
+  max-width: 940px;
+}
+
+.cut-findings strong {
+  color: var(--ink);
+}
+
 .spec-inspector {
   margin-bottom: 24px;
 }
@@ -756,8 +785,15 @@
 }
 
 .cut-prose .cut-link {
-  margin-top: 12px;
+  margin-top: 8px;
   font-weight: 600;
+}
+
+.cut-prose .cut-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 4px 0;
 }
 
 /* ============================================================
@@ -777,6 +813,10 @@
 }
 
 .toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 2px;
   font-weight: 500;
 }
 
@@ -939,6 +979,16 @@
 
   .chart-target-key {
     font-size: 13px;
+  }
+
+  .chart-title {
+    font-size: 1.4rem;
+    line-height: 1.14;
+  }
+
+  .chart-deck {
+    font-size: 14px;
+    line-height: 1.45;
   }
 
   .cut-ledger {

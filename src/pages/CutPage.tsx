@@ -96,13 +96,9 @@ export default function CutPage() {
         <p className="kicker">Disciplined subtraction</p>
         <h1 className="cut-title">We tested reading filings. It made the flags worse. So we cut it.</h1>
         <p className="page-lede cut-lede">
-          AI reading of filing text was a real hypothesis. We tested it two ways: filing text only,
-          and filing text added to numeric signals. Both raised false alarms compared with numbers
-          alone. The pre-named numbers+text model produced {PLUS_TEXT} false alarms and missed its
-          pre-registered 20% bar. Adding filing text hurt by{" "}
-          <strong>{formatPct(TEXT_PENALTY_VS_NUMBERS_ONLY)}</strong> versus numbers-only on the
-          false-alarm comparison used in the test. So the shipped product does not read filings and
-          does not claim that language understanding helps here.
+          AI reading of filing text was a real hypothesis. We tested it two ways: text only, and text
+          added to numeric signals. Both raised false alarms versus numbers alone, so the shipped
+          product does not read filings.
         </p>
       </header>
 
@@ -155,6 +151,20 @@ export default function CutPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="cut-findings" aria-labelledby="findings-title">
+        <h2 id="findings-title" className="section-title">
+          What the test showed
+        </h2>
+        <p>
+          The pre-named numbers+text model produced <strong>{PLUS_TEXT} false alarms</strong> among{" "}
+          {FLAGS} flags: {formatPct(PRE_NAMED_IMPROVEMENT)} fewer than the best simple rule&rsquo;s{" "}
+          {SIMPLE}, short of the pre-registered 20% bar ({PRE_REGISTERED_TARGET_ALARMS} or fewer).
+          Text-only produced {TEXT_ONLY} false alarms. Adding filing text hurt by{" "}
+          <strong>{formatPct(TEXT_PENALTY_VS_NUMBERS_ONLY)}</strong> versus numbers-only on the
+          false-alarm comparison used in the test ({PLUS_TEXT} vs {OURS}).
+        </p>
       </section>
 
       <section className="spec-inspector" aria-labelledby="spec-title">

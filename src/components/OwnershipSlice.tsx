@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { FACT } from "../data/facts";
+import { HEADLINE_IMPROVEMENT_PCT } from "../lib/results";
 
 const BASE_SHARES = 1000;
 const HELD_SHARES = 100;
@@ -151,7 +152,8 @@ export function OwnershipSlice() {
         </div>
         <p className="slice-compare-note">
           {FACT.methods.numbersOnly.falseAlarms} vs {FACT.methods.bestSimpleRule.falseAlarms} false
-          alarms — 27% fewer than the best simple rule. <Link to="/test">See the test</Link>
+          alarms — {HEADLINE_IMPROVEMENT_PCT}% fewer than the best simple rule.{" "}
+          <Link to="/test">See the test</Link>
         </p>
       </div>
     </section>

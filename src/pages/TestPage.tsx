@@ -40,8 +40,7 @@ export default function TestPage() {
         <p className="page-lede">
           Each method flagged the top 10% of {companyYears.toLocaleString("en-US")} small-cap
           company-years ({datasetPeriod}): {flags} flags. A false alarm is a flagged company-year where
-          existing holders were not diluted the next year. The score is how many flags were false
-          alarms. Lower is better.
+          existing holders were not diluted the next year. Lower is better.
         </p>
       </header>
 
