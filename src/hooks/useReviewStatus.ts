@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ILLUSTRATIVE_FLAGS } from "../data/illustrativeFlags";
-import {
-  sanitizeStatuses,
-  toggleStatus,
-  type ReviewStatus,
-  type StatusMap,
-} from "../lib/queue";
+import { sanitizeStatuses, toggleStatus, type StatusMap } from "../lib/queue";
 
 export const REVIEW_STORAGE_KEY = "dilution-watch.review-status.v1";
 
@@ -49,10 +44,5 @@ export function useReviewStatus() {
     setStatuses({});
   }, []);
 
-  const statusFor = useCallback(
-    (id: string): ReviewStatus => statuses[id] ?? "open",
-    [statuses],
-  );
-
-  return { statuses, toggle, reset, statusFor };
+  return { statuses, toggle, reset };
 }

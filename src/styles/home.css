@@ -656,3 +656,24 @@
     font-size: 14.5px;
   }
 }
+
+/* Very narrow phones (for example 320px reflow): let the total-shares block wrap
+   under the stake readout so nothing extends past the card edge. */
+@media (max-width: 380px) {
+  .slice-readout {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  .slice-numbers {
+    font-size: 2.05rem;
+  }
+
+  .slice-total {
+    text-align: left;
+  }
+
+  .mini-row {
+    grid-template-columns: 112px minmax(0, 1fr) 24px;
+  }
+}

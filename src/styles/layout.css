@@ -41,6 +41,9 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: 44px;
+  padding: 4px 2px;
+  margin-left: -2px;
   color: var(--ink);
   text-decoration: none;
 }
@@ -70,6 +73,9 @@
 }
 
 .nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
   padding: 8px 11px;
   color: var(--ink-2);
   font-size: 15px;
@@ -176,7 +182,8 @@
 .footer-nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 30px;
+  min-height: 36px;
+  padding: 4px 0;
   font-weight: 600;
   text-decoration: none;
 }
@@ -369,6 +376,7 @@
   }
 
   .nav-link {
+    min-height: 36px;
     padding: 6px 7px;
     font-size: 13px;
   }

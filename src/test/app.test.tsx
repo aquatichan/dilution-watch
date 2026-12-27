@@ -65,6 +65,18 @@ describe("home page", () => {
     );
   });
 
+  it("closes the open flag when active filters hide it, so list, counts, and panel agree", async () => {
+    renderApp("/queue?flag=ILL-01&tier=low");
+    await screen.findByRole("heading", { name: "Review queue", level: 1 });
+    expect(screen.queryByRole("region", { name: "ILL-01" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Open a flag to see why it was raised." })).toBeInTheDocument();
+    expect(screen.getByTestId("queue-count")).toHaveTextContent(
+      "Showing 8 of 24 illustrative flags · 1 filter active",
+    );
+    expect(screen.queryByRole("button", { name: /^Rank 1\. Illustrative flag ILL-01\./ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Rank 17\. Illustrative flag ILL-17\./ })).toBeInTheDocument();
+  });
+
   it("ownership-slice slider updates the stake with exact arithmetic", () => {
     renderApp("/");
     const region = screen.getByRole("region", { name: "Dilution is a silent tax on your slice." });
@@ -87,6 +99,7 @@ describe("home page", () => {
     fireEventChange(slider, "1000");
     expect(region).toHaveTextContent("10.0%→5.0%");
     expect(region).toHaveTextContent("2,000");
+    expect(region).toHaveTextContent("New shares: +1,000 · 50.0%");
 
     // No new shares: stake stays 10.0% and no before/after arrow is shown in the readout.
     fireEventChange(slider, "0");

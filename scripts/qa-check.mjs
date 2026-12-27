@@ -7,6 +7,7 @@ import { BASE_URL, ensureDir, launchBrowser, newQaPage } from "./lib/browser.mjs
 
 const DESKTOP = { width: 1440, height: 900 };
 const MOBILE = { width: 375, height: 812 };
+const NARROW = { width: 320, height: 640 };
 const TABLET = { width: 820, height: 1180 };
 
 const results = [];
@@ -65,14 +66,16 @@ async function auditLayout(page) {
         });
       }
     }
-    // Visible interactive controls in main that are smaller than 32px in either dimension.
+    // Visible interactive controls anywhere in the shell that are smaller than 32px in
+    // either dimension. Inline links inside sentences are exempt (WCAG 2.5.8 inline exception).
     const smallTargets = [];
-    for (const element of document.querySelectorAll("main a, main button, main select, main input, main [tabindex]")) {
+    for (const element of document.querySelectorAll("a, button, select, input, [tabindex]")) {
       const rect = element.getBoundingClientRect();
       const style = getComputedStyle(element);
       if (style.display === "none" || style.visibility === "hidden") continue;
       if (rect.width === 0 || rect.height === 0) continue;
-      if (element.closest(".table-scroll")) continue;
+      if (element.closest(".table-scroll, .sr-only, .skip-link")) continue;
+      if (element.tagName === "A" && element.closest("p")) continue;
       if (rect.height < 32 || rect.width < 32) {
         smallTargets.push({
           tag: element.tagName.toLowerCase(),
@@ -209,6 +212,8 @@ async function functionalChecks(browser) {
       await page.keyboard.press("Enter");
       const panel = page.getByRole("region", { name: "ILL-04" });
       await panel.waitFor();
+      // Wait until React's open effects have flushed (focus is inside the panel) before pressing Escape.
+      await page.waitForFunction(() => document.activeElement?.classList.contains("detail-panel"));
       check("Keyboard: Enter on a row opens its detail panel", (await panel.isVisible()) === true);
       check("URL deep-links the open flag", page.url().endsWith("/queue?flag=ILL-04"), page.url());
       const beforeClose = await page.evaluate(() => window.scrollY);
@@ -274,6 +279,16 @@ async function functionalChecks(browser) {
       await page.getByRole("button", { name: "Reset review marks" }).click();
       const countsReset = (await page.getByTestId("progress-counts").innerText()).replace(/\s+/g, " ").trim();
       check("Reset review marks clears the session marks", countsReset === "0 reviewed · 0 deprioritized · 24 still to check" && (await page.evaluate(() => sessionStorage.getItem("dilution-watch.review-status.v1"))) === null, countsReset);
+
+      // A flag hidden by filters must not stay open next to a list that excludes it.
+      await page.goto(`${BASE_URL}/queue?flag=ILL-01&tier=low`, { waitUntil: "networkidle" });
+      await settle(page);
+      const conflictCount = (await page.getByTestId("queue-count").innerText()).replace(/\s+/g, " ");
+      const conflictClean =
+        conflictCount.startsWith("Showing 8 of 24 illustrative flags") &&
+        (await page.locator(".detail-panel").count()) === 0 &&
+        (await page.getByRole("heading", { name: "Open a flag to see why it was raised." }).isVisible());
+      check("Filter/exclusion conflict: a flag hidden by filters is closed, list and panel agree", conflictClean, conflictCount);
       check("Queue flow produced no console errors", issues.length === 0, issues.join(" | "));
     } finally {
       await context.close();
@@ -382,6 +397,40 @@ async function functionalChecks(browser) {
       check("Mobile: deep-linked flag opens as a modal sheet", await dialog.isVisible());
       const overflow = await page.evaluate(() => getComputedStyle(document.body).overflow);
       check("Mobile: page scroll locks behind the sheet", overflow === "hidden", overflow);
+
+      // Focus trap: Tab and Shift+Tab must stay inside the dialog.
+      const tabStops = new Set();
+      let allInside = true;
+      for (let index = 0; index < 14; index += 1) {
+        await page.keyboard.press(index === 7 ? "Shift+Tab" : "Tab");
+        const info = await page.evaluate(() => ({
+          inside: Boolean(document.activeElement?.closest(".detail-panel")),
+          label: (document.activeElement?.getAttribute("aria-label") || document.activeElement?.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30),
+        }));
+        if (!info.inside) allInside = false;
+        tabStops.add(info.label);
+      }
+      check("Mobile: Tab and Shift+Tab stay inside the open sheet (focus trap)", allInside, `${tabStops.size} stops: ${[...tabStops].join(" / ")}`);
+
+      // Background is inert: rows and header cannot take focus or be activated behind the sheet.
+      const inertInfo = await page.evaluate(() => {
+        const row = document.querySelector('.flag-open[data-flag-id="ILL-01"]');
+        const list = row?.closest(".queue-list-col");
+        const header = document.querySelector(".site-header");
+        const footer = document.querySelector(".site-footer");
+        row?.focus();
+        return {
+          listInert: Boolean(list?.inert),
+          rowBlocked: Boolean(row?.closest("[inert]")),
+          headerInert: Boolean(header?.inert),
+          footerInert: Boolean(footer?.inert),
+          focusInside: Boolean(document.activeElement?.closest(".detail-panel")),
+        };
+      });
+      check("Mobile: background is inert and cannot take focus while the sheet is open",
+        inertInfo.listInert && inertInfo.rowBlocked && inertInfo.headerInert && inertInfo.footerInert && inertInfo.focusInside,
+        JSON.stringify(inertInfo));
+
       await page.keyboard.press("Escape");
       await page.waitForFunction(() => !document.querySelector(".detail-panel"));
       await page
@@ -389,6 +438,14 @@ async function functionalChecks(browser) {
         .catch(() => undefined);
       const bodyOverflowAfterClose = await page.evaluate(() => document.body.style.overflow);
       check("Mobile: Escape closes the sheet and unlocks scroll", bodyOverflowAfterClose === "", JSON.stringify(bodyOverflowAfterClose));
+      const afterEscape = await page.evaluate(() => ({
+        focusLabel: document.activeElement?.getAttribute("aria-label") || "",
+        headerInert: Boolean(document.querySelector(".site-header")?.inert),
+      }));
+      check("Mobile: Escape returns focus to the open row and restores the background",
+        afterEscape.focusLabel.startsWith("Rank 3. Illustrative flag ILL-03.") && afterEscape.headerInert === false,
+        afterEscape.focusLabel.slice(0, 46));
+
       await page.getByRole("button", { name: /^Rank 1\. Illustrative flag ILL-01\./ }).click();
       const dialog2 = page.getByRole("dialog", { name: "ILL-01" });
       await dialog2.waitFor();
@@ -425,6 +482,7 @@ const browser = await launchBrowser();
 try {
   await routeSweep(browser, "desktop 1440", DESKTOP);
   await routeSweep(browser, "mobile 375", MOBILE);
+  await routeSweep(browser, "narrow 320", NARROW);
   for (const route of ["/", "/queue", "/test", "/cut"]) {
     const { context, page, issues } = await newQaPage(browser, { viewport: TABLET, deviceScaleFactor: 1 });
     try {

@@ -79,7 +79,7 @@ const SPECS: Record<
     readsText: "Yes. This is the layer that was removed.",
     falseAlarms: `${PLUS_TEXT} of ${FLAGS} flags`,
     vsSimple: `${formatPct(PRE_NAMED_IMPROVEMENT)} fewer than the best simple rule (${PLUS_TEXT} vs ${SIMPLE}) — below the 20% pre-registered bar (${PRE_REGISTERED_TARGET_ALARMS} or fewer).`,
-    bar: "Missed. The pre-named model needed 76.8 false alarms or fewer.",
+    bar: `Missed. The pre-named model needed ${PRE_REGISTERED_TARGET_ALARMS} false alarms or fewer.`,
     textPenalty: `${formatPct(TEXT_PENALTY_VS_NUMBERS_ONLY)} more false alarms than numbers-only (${PLUS_TEXT} vs ${OURS}).`,
   },
 };

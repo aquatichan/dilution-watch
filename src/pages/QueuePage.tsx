@@ -118,14 +118,29 @@ export default function QueuePage() {
   };
 
   const closeFlag = useCallback(() => {
+    const closingId = flagId;
     setParams((next) => {
       next.delete("flag");
     });
     const trigger = lastTriggerRef.current;
-    window.setTimeout(() => {
-      if (trigger && document.contains(trigger)) trigger.focus();
-    }, 0);
-  }, [setParams]);
+    lastTriggerRef.current = null;
+    // Deep-linked panels have no trigger: return focus to the row that was open.
+    const row = closingId
+      ? document.querySelector<HTMLElement>(`.flag-open[data-flag-id="${closingId}"]`)
+      : null;
+    const target = trigger && document.contains(trigger) ? trigger : row;
+    // On mobile the list is inert until the sheet's cleanup runs, so retry for a few
+    // frames until the row can take focus again.
+    const tryFocus = (attemptsLeft: number) => {
+      if (!target || !document.contains(target)) return;
+      if (!target.closest("[inert]")) {
+        target.focus();
+        if (document.activeElement === target) return;
+      }
+      if (attemptsLeft > 0) window.setTimeout(() => tryFocus(attemptsLeft - 1), 16);
+    };
+    window.setTimeout(() => tryFocus(10), 0);
+  }, [setParams, flagId]);
 
   // Move focus into the detail panel after a user opens a flag or arrives from a flag link.
   useEffect(() => {
@@ -150,6 +165,17 @@ export default function QueuePage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selected, closeFlag]);
 
+  // Keep the list, counts, and panel describing the same set: if the open flag is
+  // hidden by the active filters (for example a shared link combining a flag with
+  // a filter it does not match), close the panel instead of showing a stale flag.
+  useEffect(() => {
+    if (!selected) return;
+    if (shown.some((flag) => flag.id === selected.id)) return;
+    setParams((next) => {
+      next.delete("flag");
+    });
+  }, [selected, shown, setParams]);
+
   // Lock page scrolling behind the mobile detail sheet.
   useEffect(() => {
     if (!selected || !isSheet) return;
@@ -157,6 +183,70 @@ export default function QueuePage() {
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previous;
+    };
+  }, [selected, isSheet]);
+
+  // Make the mobile sheet genuinely modal: the shell and the list behind it become
+  // inert, Tab wraps inside the dialog, and stray focus is pulled back to it.
+  useEffect(() => {
+    if (!selected || !isSheet) return;
+    const panel = panelRef.current;
+    if (!panel) return;
+    const outside = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        ".skip-link, .site-header, .site-footer, .queue-page > :not(.queue-layout), .queue-list-col",
+      ),
+    );
+    const previousInert = outside.map((element) => element.inert);
+    outside.forEach((element) => {
+      element.inert = true;
+    });
+
+    const focusable = () =>
+      Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.getClientRects().length > 0);
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const items = focusable();
+      if (items.length === 0) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      const outsidePanel = !active || !panel.contains(active) || active === panel;
+      if (event.shiftKey) {
+        if (active === first || outsidePanel) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || outsidePanel) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    const onFocusIn = (event: FocusEvent) => {
+      const target = event.target as Node | null;
+      if (target && panel.contains(target)) return;
+      const items = focusable();
+      (items[0] ?? panel).focus();
+    };
+
+    document.addEventListener("keydown", onKeyDown, true);
+    document.addEventListener("focusin", onFocusIn);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown, true);
+      document.removeEventListener("focusin", onFocusIn);
+      outside.forEach((element, index) => {
+        element.inert = previousInert[index];
+      });
     };
   }, [selected, isSheet]);
 
@@ -420,6 +510,7 @@ export default function QueuePage() {
                       <button
                         type="button"
                         className="flag-open"
+                        data-flag-id={flag.id}
                         onClick={(event) => openFlag(flag.id, event.currentTarget)}
                         aria-current={isSelected ? "true" : undefined}
                         aria-label={`Rank ${flag.rank}. Illustrative flag ${flag.id}. ${TIER_LABEL[tier]}. Top driver: ${top.label}, ${top.format(flag.drivers[topId])}. Priority score ${flag.score}. Status: ${STATUS_LABEL[status]}. Open details.`}

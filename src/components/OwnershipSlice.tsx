@@ -96,7 +96,7 @@ export function OwnershipSlice() {
         <li>
           <span className="swatch swatch-new" aria-hidden="true" />
           <span>
-            New shares: <strong>{issued === 0 ? "none yet" : `+${issued}`}</strong>
+            New shares: <strong>{issued === 0 ? "none yet" : `+${issued.toLocaleString("en-US")}`}</strong>
             {issued > 0 ? ` · ${pct(issued, total)}` : " · 0.0%"}
           </span>
         </li>

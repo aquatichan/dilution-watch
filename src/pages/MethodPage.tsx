@@ -226,8 +226,9 @@ export default function MethodPage() {
             <dt>Software</dt>
             <dd>
               React, React Router, Vite, and TypeScript for the app; Vitest and Testing Library for
-              tests; Playwright for screenshot and GIF capture scripts. All are open-source packages
-              under their respective licenses (MIT and ISC).
+              tests; Playwright for screenshot and GIF capture scripts. These are open-source packages
+              under their respective licenses (MIT and Apache-2.0; the typefaces above are SIL OFL
+              1.1). Versions and per-package licenses are listed in the README.
             </dd>
           </div>
           <div>
